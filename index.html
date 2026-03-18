@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyster Amusement Park | 牡蛎游乐园</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="page1-bg loading-page-bg"></div>
+        <div class="loading-overlay"></div>
+        <div class="loading-content">
+            <div class="pixel-character bubble-icon">🫧</div>
+            <div class="pixel-character heart-face">🥰</div>
+            <div class="pixel-character fairy">🧚‍♀️</div>
+            <div class="pixel-character crown">👑</div>
+            <div class="pixel-character cake">🎂</div>
+            <div class="pixel-character star-emoji">🌟</div>
+            <div class="loading-text">Loading memories...</div>
+            <div class="pixel-progress-bar">
+                <div class="pixel-progress-fill"></div>
+            </div>
+            <div class="progress-percentage">0%</div>
+
+            <!-- Enter / Or? Buttons -->
+            <div class="loading-buttons hidden" id="loading-buttons">
+                <button class="enter-btn" id="enter-btn">Enter</button>
+                <button class="or-btn" id="or-btn">Or?</button>
+            </div>
+
+            <!-- Site Title on Loading Screen -->
+            <div class="loading-site-title">
+                <span class="english">Oyster Amusement Park</span>
+                <span class="chinese">牡蛎游乐园</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Or Page (Alternative Page) -->
+    <div id="or-page" class="hidden">
+        <div class="page2-bg"></div>
+        <canvas id="fireworks-canvas"></canvas>
+
+        <!-- Voice Message Player -->
+        <div class="voice-player" id="voice-player">
+            <button class="voice-play-btn" id="voice-play-btn">
+                <span class="play-icon">▶</span>
+                <span class="pause-icon hidden">⏸</span>
+            </button>
+            <div class="voice-waveform">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+            </div>
+            <span class="voice-label">Voice Message</span>
+        </div>
+
+        <audio id="voice-audio" preload="auto">
+            <source src="audio/voicemessage.mp3" type="audio/mpeg">
+        </audio>
+
+        <button class="back-to-loading" id="back-from-or">← Back</button>
+    </div>
+
+    <!-- Music Control -->
+    <div id="music-control" class="hidden">
+        <button id="music-toggle" aria-label="Toggle music">
+            <span class="music-icon">🎵</span>
+            <span class="music-off-icon hidden">🔇</span>
+        </button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="audio/amusement-park.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Background (Page1) -->
+    <div class="page1-bg main-page-bg" id="main-bg"></div>
+
+    <!-- Main Container -->
+    <div id="main-container" class="hidden">
+        <!-- Score Display -->
+        <div id="score-display">Score: 0</div>
+
+        <!-- Header -->
+        <header id="main-header">
+            <h1 class="site-title">
+                <span class="english">Oyster Amusement Park</span>
+                <span class="chinese">牡蛎游乐园</span>
+            </h1>
+        </header>
+
+        <!-- 3D Earth Container -->
+        <div id="earth-container"></div>
+
+        <!-- City Labels -->
+        <div id="city-labels"></div>
+
+        <!-- Earth Slogan -->
+        <div id="earth-slogan">
+            <p class="slogan-line1">The world is your oyster and amusement park.</p>
+            <p class="slogan-line2">Make sweet memories and have fun!</p>
+        </div>
+
+        <!-- Hint Text -->
+        <div id="explore-hint">
+            <span class="hint-text">拖动地球探索回忆 🌏</span>
+        </div>
+
+        <!-- NPC Character - Tuotuo -->
+        <div id="npc-container">
+            <div id="npc-character">
+                <img src="images/tuotuo.jpg" alt="Tuotuo" id="npc-image">
+                <div id="npc-glow"></div>
+            </div>
+            <div id="npc-dialogue" class="hidden">
+                <div id="npc-dialogue-text"></div>
+                <div id="npc-dialogue-tail"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Popup Modal -->
+    <div id="note-modal" class="hidden">
+        <div class="note-backdrop"></div>
+        <div class="note-content">
+            <button class="note-close">×</button>
+            <p class="note-text"></p>
+        </div>
+    </div>
+
+    <!-- Memory Page -->
+    <div id="memory-page" class="hidden">
+        <div class="page1-bg memory-page-bg"></div>
+        <div class="memory-container">
+            <!-- Back Button -->
+            <button class="back-button">
+                <span class="arrow">←</span>
+                <span class="text">Back to Earth</span>
+            </button>
+
+            <!-- City Header -->
+            <header class="memory-header">
+                <h2 class="city-name">
+                    <span class="english"></span>
+                    <span class="chinese"></span>
+                </h2>
+            </header>
+
+            <!-- Main Photo -->
+            <div class="main-photo-container">
+                <img class="main-photo" src="" alt="">
+            </div>
+
+            <!-- Photo Gallery -->
+            <div class="photo-gallery">
+                <div class="gallery-track"></div>
+            </div>
+
+            <!-- Memory Text -->
+            <div class="memory-text-container">
+                <p class="memory-text"></p>
+            </div>
+
+            <!-- Easter Egg -->
+            <div class="easter-egg hidden">
+                <p class="easter-egg-text">Thanks for exploring these memories.<br>More places loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/locations.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/fireworks.js"></script>
+    <script src="js/snowflakes.js"></script>
+    <script src="js/earth.js"></script>
+    <script src="js/npc.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
